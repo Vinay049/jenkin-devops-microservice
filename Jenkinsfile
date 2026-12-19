@@ -9,9 +9,19 @@ pipeline {
 		// Define environment variables here
 	}
 	stages {
-		stage('Build') {
+		stage('Checkout') {
 			steps {
 					sh "mvn --version"
+					sh "docker --version"
+					echo "Build"
+	
+			}
+		}
+
+
+		stage('compile') {
+			steps {
+					sh "mvn clean compile"
 					echo "Build"
 	
 			}
@@ -19,12 +29,14 @@ pipeline {
 		stage('Test') {
 			steps {
 					echo "Test"
+					sh "mvn test"
 	
 			}
 		}
 		stage('Integration Test') {
 			steps {
 					echo"Integration Test"
+					sh "mvn failsafe:integration-test failsafe:verify"
 	
 			}
 		}
