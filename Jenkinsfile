@@ -11,8 +11,9 @@ pipeline {
 	stages {
 		stage('Checkout') {
 			steps {
-					sh "mvn --version"
+					sh "mvn clean compile -DskipTests"
 					sh "docker --version"
+
 					echo "Build"
 	
 			}
